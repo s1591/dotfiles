@@ -249,7 +249,12 @@ end
 
 function notify
 
-    argparse 'm/msg=' -- $argv
+    argparse 'm/msg=' 's/shortcut' -- $argv
+
+    if set -q _flag_shortcut
+	shortcuts view Notify
+	return 0
+    end
 
     if set -q _flag_msg
         shortcuts run Notify -i $_flag_msg;
